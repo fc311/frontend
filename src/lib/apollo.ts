@@ -1,8 +1,12 @@
 import { ApolloClient, InMemoryCache, HttpLink } from "@apollo/client";
 import { setContext } from "@apollo/client/link/context";
 
+// const httpLink = new HttpLink({
+//   uri: "https://transportation-management-app-poc-backend.onrender.com/graphql",
+// });
+
 const httpLink = new HttpLink({
-  uri: "https://transportation-management-app-poc-backend.onrender.com/graphql",
+  uri: import.meta.env.VITE_GRAPHQL_ENDPOINT,
 });
 
 const authLink = setContext((_, { headers }) => {
